@@ -163,9 +163,9 @@ function vToday(){
   <div class="grid" style="margin-top:12px">
    <div class="stat"><b>${open.length}</b><span>open tasks</span></div>
    ${(()=>{const b=S.budgets[monthKey()];if(b==null)return `<div class="stat"><b>${money(spent)}</b><span>spent this month</span></div>`;const l=b-spent;return `<div class="stat"><b class="${l<0?"late":""}">${l<0?"-"+money(-l):money(l)}</b><span>${l<0?"over budget":"left of "+money(b)}</span></div>`})()}
-   <div class="stat"><b>${hDone}/${S.habits.length}</b><span>habits done today</span></div></div>
+   <div class="stat"><b>${S.notes.length}</b><span>notes saved</span></div></div>
   <h3>Due today or overdue</h3>${dueToday.length?`<ul class="list">${dueToday.map(taskLi).join("")}</ul>`:`<div class="empty">Nothing due. Type a reminder in the bar above, like <code>remind me to stretch at 5pm</code>.</div>`}
-  <h3>Habits today</h3>${S.habits.length?`<ul class="list">${S.habits.map(x=>`<li><input type="checkbox" data-a="hday" data-id="${x.id}" data-day="${iso()}" ${x.days.includes(iso())?"checked":""} aria-label="${esc(x.name)}"><span class="grow">${esc(x.name)}<small>${streak(x)}-day streak</small></span></li>`).join("")}</ul>`:`<div class="empty">No habits yet. Type <code>habit read 20 minutes</code> to start one.</div>`}`
+  <h3>Recent notes</h3>${S.notes.length?`<ul class="list">${S.notes.slice(0,4).map(n=>`<li><span class="grow"><b>${esc(n.title)}</b><small style="white-space:pre-wrap;color:var(--ink)">${esc(n.body.length>160?n.body.slice(0,160)+"…":n.body).replace(/#(\w+)/g,'<span class="tag">#$1</span>')}</small></span></li>`).join("")}</ul><p><button class="btn ghost" data-tab="notes">See all notes</button></p>`:`<div class="empty">No notes yet. Type <code>note ideas for the weekend</code> above.</div>`}`
 }
 function taskLi(t){
   const late=t.due&&t.due<Date.now()&&!t.done;
